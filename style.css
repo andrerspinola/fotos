@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@300;400&display=swap');
+
+:root {
+  --cream:  #fdf6ee;
+  --warm:   #e8d5c0;
+  --dark:   #1a1410;
+  --accent: #c9a87c;
+  --text:   #3d2b1f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  padding: 40px 20px;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, #f0e0cc44 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, #e8d0b844 0%, transparent 50%);
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--text);
+  margin-bottom: 40px;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+
+/* ── PORTRAIT FRAME ── */
+
+.frame-wrapper {
+  position: relative;
+  width: min(340px, 88vw);
+}
+
+.portrait-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--dark);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(60,30,10,.25), 0 2px 8px rgba(60,30,10,.12);
+  position: relative;
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.5s ease, transform 0.6s ease;
+}
+
+.portrait-frame::before,
+.portrait-frame::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--accent);
+  border-style: solid;
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.portrait-frame::before {
+  top: 10px;
+  left: 10px;
+  border-width: 2px 0 0 2px;
+}
+
+.portrait-frame::after {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 2px 2px 0;
+}
+
+.frame-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--dark);
+  transform: scaleX(1);
+  transform-origin: right;
+  transition: transform 0.55s cubic-bezier(.77,0,.18,1);
+  z-index: 1;
+}
+
+.frame-overlay.gone {
+  transform: scaleX(0);
+}
+
+/* ── CAPTION ── */
+
+.caption {
+  margin-top: 16px;
+  text-align: center;
+  min-height: 48px;
+}
+
+.caption-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s;
+  display: block;
+}
+
+.caption-text.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.caption-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.45s;
+}
+
+.caption-sub.visible {
+  opacity: 1;
+}
+
+/* ── SHUTTER BUTTON ── */
+
+.shutter-wrap {
+  margin-top: 36px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shutter-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2.5px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.shutter-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--dark);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s, transform 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(30,15,5,.3);
+}
+
+.shutter-btn:hover {
+  background: #2e1e14;
+  transform: scale(1.06);
+}
+
+.shutter-btn:active {
+  transform: scale(0.94);
+}
+
+.shutter-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--accent);
+  opacity: 0.9;
+}
+
+.progress-ring {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 76px;
+  height: 76px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.progress-ring circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+/* ── DOTS ── */
+
+.dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+  justify-content: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warm);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.dot.active {
+  background: var(--accent);
+  transform: scale(1.4);
+}
+
+/* ── FLASH ── */
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  transition: opacity 0.08s;
+}
+
+.flash.snap {
+  opacity: 0.55;
+}
